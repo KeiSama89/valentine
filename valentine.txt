@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will You Be My Valentine? ❤️</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 24px;
+      width: 340px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      position: relative;
+    }
+    video {
+      width: 100%;
+      border-radius: 16px;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 12px 0 20px;
+      color: #ff4d6d;
+    }
+    .buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+    button {
+      border: none;
+      padding: 14px 20px;
+      font-size: 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    #yesBtn {
+      background: #ff4d6d;
+      color: white;
+      z-index: 2;
+    }
+    #noBtn {
+      background: #ccc;
+      color: #333;
+      z-index: 1;
+    }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: white;
+      z-index: 10;
+    }
+    .firework {
+      font-size: 48px;
+      animation: pop 1s infinite alternate;
+    }
+    @keyframes pop {
+      from { transform: scale(1); }
+      to { transform: scale(1.3); }
+    }
+    .flower {
+      position: absolute;
+      top: -40px;
+      font-size: 24px;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <video autoplay muted loop playsinline>
+      <source src="https://cdn.coverr.co/videos/coverr-couple-holding-hands-1576/1080p.mp4" type="video/mp4">
+    </video>
+    <h1>Will you be my Valentine? 💖</h1>
+    <div class="buttons">
+      <button id="yesBtn">Yes 💘</button>
+      <button id="noBtn">No 🙈</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="success">
+    <div class="firework">🎆🎇🎆</div>
+    <h1>YAY!! 💕</h1>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const overlay = document.getElementById('success');
+
+    let yesScale = 1;
+
+    noBtn.addEventListener('click', () => {
+      yesScale += 0.25;
+      yesBtn.style.transform = `scale(${yesScale})`;
+      if (yesScale >= 3) {
+        noBtn.style.display = 'none';
+      }
+    });
+
+    yesBtn.addEventListener('click', () => {
+      overlay.style.display = 'flex';
+      for (let i = 0; i < 40; i++) createFlower();
+    });
+
+    function createFlower() {
+      const flower = document.createElement('div');
+      flower.className = 'flower';
+      flower.textContent = '🌸';
+      flower.style.left = Math.random() * 100 + 'vw';
+      flower.style.animationDuration = (2 + Math.random() * 3) + 's';
+      document.body.appendChild(flower);
+      setTimeout(() => flower.remove(), 5000);
+    }
+  </script>
+
+</body>
+</html>
